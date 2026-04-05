@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farukh — API & Integration Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #ffffff;
+    --surface:  #f7f6f3;
+    --border:   #e8e6e0;
+    --text:     #0d0d0b;
+    --muted:    #6b6960;
+    --faint:    #f0eeea;
+    --indigo:   #4f46e5;
+    --indigo-l: #eef2ff;
+    --indigo-b: #c7d2fe;
+    --violet:   #7c3aed;
+    --teal:     #0d9488;
+    --teal-l:   #f0fdfa;
+    --orange:   #ea580c;
+    --orange-l: #fff7ed;
+    --display:  'Syne', sans-serif;
+    --body:     'Space Grotesk', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 56px;
+    height: 64px;
+  }
+
+  .nav-mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-square {
+    width: 28px;
+    height: 28px;
+    background: var(--indigo);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-square span {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .nav-name {
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    background: var(--indigo);
+    padding: 9px 22px;
+    border-radius: 8px;
+    letter-spacing: 0.01em;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--violet); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 130px 56px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    margin-bottom: 72px;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--indigo);
+    background: var(--indigo-l);
+    border: 1px solid var(--indigo-b);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--indigo);
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  h1 .accent { color: var(--indigo); }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 36px;
+  }
+
+  .hero-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 36px;
+  }
+
+  .hs-tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+  }
+
+  .hs-tag.ind { background: var(--indigo-l); border-color: var(--indigo-b); color: var(--indigo); }
+  .hs-tag.tel { background: var(--teal-l); border-color: #99f6e4; color: var(--teal); }
+  .hs-tag.org { background: var(--orange-l); border-color: #fed7aa; color: var(--orange); }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+  }
+
+  .btn-ind {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--indigo);
+    border: none;
+    border-radius: 8px;
+    padding: 13px 30px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .btn-ind:hover { background: var(--violet); }
+
+  .btn-ghost {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 30px;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--muted); }
+
+  /* Hero right - flow diagram */
+  .flow-diagram {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .flow-header {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+  }
+
+  .flow-nodes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .flow-node {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+  }
+
+  .fn-ind { background: var(--indigo-l); border-color: var(--indigo-b); color: var(--indigo); }
+  .fn-tel { background: var(--teal-l); border-color: #99f6e4; color: var(--teal); }
+  .fn-org { background: var(--orange-l); border-color: #fed7aa; color: var(--orange); }
+  .fn-gray { background: var(--faint); border-color: var(--border); color: var(--muted); }
+
+  .flow-arrow {
+    font-size: 14px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .flow-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--text);
+    padding: 0 56px;
+  }
+
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stat-cell {
+    padding: 36px 28px;
+    border-right: 1px solid #1e1e1a;
+  }
+
+  .stat-cell:last-child { border-right: none; }
+
+  .stat-big {
+    font-family: var(--display);
+    font-size: 36px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-big em { color: #818cf8; font-style: normal; }
+
+  .stat-small {
+    font-size: 12px;
+    color: #6b6960;
+  }
+
+  /* ── GENERAL SECTIONS ── */
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 96px 56px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--indigo);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 52px;
+    line-height: 1.1;
+  }
+
+  /* ── PROJECTS ── */
+  .featured-project {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 0;
+    border: 1.5px solid var(--indigo-b);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    background: var(--indigo-l);
+  }
+
+  .fp-main {
+    padding: 48px;
+    background: var(--bg);
+    border-right: 1px solid var(--border);
+  }
+
+  .fp-side {
+    padding: 48px;
+    background: var(--indigo-l);
+  }
+
+  .fp-num {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .fp-num-text {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .fp-badge {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--indigo);
+    background: var(--indigo-l);
+    border: 1px solid var(--indigo-b);
+    padding: 2px 9px;
+    border-radius: 100px;
+    letter-spacing: 0.06em;
+  }
+
+  .fp-title {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .fp-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .fp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+
+  .fp-tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: var(--faint);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .fp-tag.hl { background: var(--indigo-l); border-color: var(--indigo-b); color: var(--indigo); }
+
+  .fp-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--indigo);
+    text-decoration: none;
+  }
+
+  .fp-link:hover { text-decoration: underline; }
+
+  .side-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .side-metric {
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--indigo-b);
+    border-radius: 10px;
+  }
+
+  .sm-val {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--indigo);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .sm-label {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .proj-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .proj-card:hover {
+    border-color: var(--indigo-b);
+    transform: translateY(-2px);
+  }
+
+  .pc-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .pc-title {
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .pc-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+
+  .pc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 18px;
+  }
+
+  .pc-tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--faint);
+    color: var(--muted);
+  }
+
+  .pc-tag.hl { background: var(--indigo-l); color: var(--indigo); }
+
+  .pc-metrics {
+    display: flex;
+    gap: 16px;
+  }
+
+  .pc-metric-val {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--indigo);
+    line-height: 1;
+  }
+
+  .pc-metric-label {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ── SKILLS ── */
+  .skills-bg {
+    background: var(--text);
+    border-top: 1px solid var(--border);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #1e1e1a;
+  }
+
+  .sg {
+    background: #141412;
+    padding: 32px;
+  }
+
+  .sg-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #818cf8;
+    letter-spacing: 0.12em;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #1e1e1a;
+  }
+
+  .sg-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sg-chip {
+    font-size: 12px;
+    padding: 5px 11px;
+    background: #1e1e1a;
+    border: 1px solid #2a2a26;
+    border-radius: 6px;
+    color: #9d9c93;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 56px;
+  }
+
+  .exp-left {
+    position: sticky;
+    top: 80px;
+    align-self: start;
+  }
+
+  .exp-period {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .exp-co {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .exp-type { font-size: 13px; color: var(--muted); }
+
+  .exp-role {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .exp-buls {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .exp-buls li {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .exp-buls li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 8px;
+    height: 2px;
+    background: var(--indigo);
+    border-radius: 1px;
+  }
+
+  .exp-buls strong { color: var(--text); font-weight: 600; }
+
+  .exp-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+
+  /* ── CONTACT ── */
+  .contact-wrap {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 96px 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .c-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--indigo);
+    letter-spacing: 0.12em;
+    margin-bottom: 12px;
+  }
+
+  .c-heading {
+    font-family: var(--display);
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
+
+  .c-heading span { color: var(--indigo); }
+
+  .c-body {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .c-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .c-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.2s;
+  }
+
+  .c-row:hover { border-color: var(--indigo-b); }
+
+  .c-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    min-width: 72px;
+  }
+
+  .c-val {
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .c-val a { color: var(--text); text-decoration: none; }
+  .c-val a:hover { color: var(--indigo); }
+
+  footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-text { font-size: 12px; color: var(--muted); }
+
+  /* Animations */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .su { animation: slideUp 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+  .su-1 { animation-delay: 0.05s; }
+  .su-2 { animation-delay: 0.15s; }
+  .su-3 { animation-delay: 0.25s; }
+  .su-4 { animation-delay: 0.38s; }
+  .su-5 { animation-delay: 0.52s; }
+
+  @media (max-width: 960px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .wrap { padding: 64px 24px; }
+    .hero { padding: 110px 24px 60px; }
+    .hero-top { grid-template-columns: 1fr; }
+    .flow-diagram { display: none; }
+    .stats-strip { padding: 0 24px; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .featured-project { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .exp-grid { grid-template-columns: 1fr; gap: 16px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    footer { flex-direction: column; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-mark">
+    <div class="nav-square"><span>F</span></div>
+    <div class="nav-name">Farukh</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire me →</a>
+</nav>
+
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-badge su su-1">API & Integration Engineer · Available Remote</div>
+        <h1 class="su su-2">Connect.<br>Integrate.<br><span class="accent">Automate.</span></h1>
+        <p class="hero-desc su su-3">
+          I design the contracts between systems and build the pipelines that keep them running —
+          reliably, at scale, with AI enrichment woven in. OpenAPI-first. Webhook-reliable.
+          Multi-model AI orchestration. Zero regressions in production.
+        </p>
+        <div class="hero-stack su su-3">
+          <span class="hs-tag ind">REST APIs</span>
+          <span class="hs-tag ind">OpenAPI 3.0</span>
+          <span class="hs-tag ind">Webhooks</span>
+          <span class="hs-tag ind">Node.js</span>
+          <span class="hs-tag">n8n</span>
+          <span class="hs-tag">Postman / Newman</span>
+          <span class="hs-tag tel">OpenAI API</span>
+          <span class="hs-tag tel">Anthropic API</span>
+          <span class="hs-tag tel">LangChain</span>
+          <span class="hs-tag org">Stripe</span>
+          <span class="hs-tag org">OAuth 2.0</span>
+        </div>
+        <div class="hero-btns su su-4">
+          <a href="#projects" class="btn-ind">See my work</a>
+          <a href="#contact" class="btn-ghost">Get in touch</a>
+        </div>
+      </div>
+
+      <!-- Flow diagram -->
+      <div class="flow-diagram su su-5">
+        <div class="flow-header">SAMPLE INTEGRATION FLOW</div>
+        <div class="flow-nodes">
+          <div class="flow-row">
+            <div class="flow-node fn-org">⬡ Shopify webhook</div>
+          </div>
+          <div class="flow-line">↓ HMAC verified · idempotency key</div>
+          <div class="flow-row">
+            <div class="flow-node fn-ind">⬡ Node.js middleware</div>
+          </div>
+          <div class="flow-line">↓ OpenAI GPT-4o classification</div>
+          <div class="flow-row">
+            <div class="flow-node fn-tel">⬡ AI enrichment layer</div>
+          </div>
+          <div class="flow-line">↓ Route by priority + complexity</div>
+          <div class="flow-row" style="gap:6px">
+            <div class="flow-node fn-gray" style="flex:1">Airtable sync</div>
+            <div class="flow-node fn-gray" style="flex:1">Slack alert</div>
+            <div class="flow-node fn-gray" style="flex:1">PostgreSQL log</div>
+          </div>
+          <div style="margin-top:16px; padding:12px 14px; background:var(--faint); border-radius:8px; border:1px solid var(--border); font-size:11px; font-weight:500; color:var(--muted)">
+            Exactly-once delivery · OpenAPI 3.0 spec · CI contract tests
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-cell"><div class="stat-big"><em>8+</em></div><div class="stat-small">Production APIs documented</div></div>
+    <div class="stat-cell"><div class="stat-big"><em>$22K+</em></div><div class="stat-small">Payment volume processed</div></div>
+    <div class="stat-cell"><div class="stat-big"><em>28%</em></div><div class="stat-small">AI API cost reduction</div></div>
+    <div class="stat-cell"><div class="stat-big"><em>0</em></div><div class="stat-small">Regressions in 60-day CI runs</div></div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">SELECTED WORK</div>
+    <h2>APIs I've built & connected</h2>
+
+    <div class="featured-project">
+      <div class="fp-main">
+        <div class="fp-num">
+          <span class="fp-num-text">01</span>
+          <span class="fp-badge">FEATURED</span>
+        </div>
+        <div class="fp-title">Multi-Model AI Orchestration API</div>
+        <p class="fp-desc">
+          Unified AI gateway routing requests to OpenAI GPT-4o, Anthropic Claude, or a HuggingFace
+          endpoint based on task classification, token budget, and per-client SLA rules. Full
+          OpenAPI 3.0 spec, Redis response caching for deterministic prompts, and automated
+          Postman/Newman contract testing on every deploy.
+        </p>
+        <div class="fp-tags">
+          <span class="fp-tag hl">Node.js</span>
+          <span class="fp-tag hl">OpenAI API</span>
+          <span class="fp-tag hl">Anthropic API</span>
+          <span class="fp-tag hl">OpenAPI 3.0</span>
+          <span class="fp-tag">LangChain</span>
+          <span class="fp-tag">Redis</span>
+          <span class="fp-tag">PostgreSQL</span>
+          <span class="fp-tag">Docker</span>
+          <span class="fp-tag">Railway</span>
+        </div>
+        <a href="https://github.com/" class="fp-link">View on GitHub ↗</a>
+      </div>
+      <div class="fp-side">
+        <div class="side-metrics">
+          <div class="side-metric">
+            <div class="sm-val">28%</div>
+            <div class="sm-label">AI API cost reduction via smart routing across OpenAI / Anthropic / HuggingFace</div>
+          </div>
+          <div class="side-metric">
+            <div class="sm-val">40%</div>
+            <div class="sm-label">Redundant API cost cut via Redis caching of deterministic prompt responses</div>
+          </div>
+          <div class="side-metric">
+            <div class="sm-val">0</div>
+            <div class="sm-label">API regressions — Postman/Newman contract tests run on every deploy for 60 days</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-grid">
+      <div class="proj-card">
+        <div class="pc-num">02</div>
+        <div class="pc-title">Webhook-Driven AI Enrichment Hub</div>
+        <p class="pc-desc">Shopify → Airtable → Slack pipeline with GPT-4o classification at ingestion. HMAC verification, deduplication, dead-letter retry queues — exactly-once delivery across all event streams. Reduced manual order triage by 55%.</p>
+        <div class="pc-tags">
+          <span class="pc-tag hl">n8n</span>
+          <span class="pc-tag hl">Webhooks</span>
+          <span class="pc-tag hl">OpenAI API</span>
+          <span class="pc-tag">Node.js</span>
+          <span class="pc-tag">OpenAPI 3.0</span>
+          <span class="pc-tag">PostgreSQL</span>
+        </div>
+        <div class="pc-metrics">
+          <div><div class="pc-metric-val">55%</div><div class="pc-metric-label">Less manual triage</div></div>
+          <div><div class="pc-metric-val">0</div><div class="pc-metric-label">Duplicate events</div></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="pc-num">03</div>
+        <div class="pc-title">Payment Gateway Integration Platform</div>
+        <p class="pc-desc">Production Stripe integration with webhook retry logic, idempotency keys, and AI fraud signal layer via GPT-4o. $22K+ in 60 days. Multi-vendor JWT permission API with OAuth 2.0 social login — passed independent security review.</p>
+        <div class="pc-tags">
+          <span class="pc-tag hl">Stripe</span>
+          <span class="pc-tag hl">OAuth 2.0</span>
+          <span class="pc-tag">JWT</span>
+          <span class="pc-tag">OpenAI API</span>
+          <span class="pc-tag">Node.js</span>
+          <span class="pc-tag">PostgreSQL</span>
+        </div>
+        <div class="pc-metrics">
+          <div><div class="pc-metric-val">$22K+</div><div class="pc-metric-label">In 60 days</div></div>
+          <div><div class="pc-metric-val">0</div><div class="pc-metric-label">Payment failures</div></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="pc-num">04</div>
+        <div class="pc-title">Developer-Facing REST API + AI Query Endpoint</div>
+        <p class="pc-desc">Public REST API with full OpenAPI 3.0 docs, versioned endpoints, and a natural-language query endpoint via GPT-4o function-calling. 300+ concurrent users, p95 under 180ms. Supabase RLS + bcrypt — zero critical security findings.</p>
+        <div class="pc-tags">
+          <span class="pc-tag hl">OpenAPI 3.0</span>
+          <span class="pc-tag hl">GPT-4o</span>
+          <span class="pc-tag">Node.js</span>
+          <span class="pc-tag">Supabase</span>
+          <span class="pc-tag">OAuth 2.0</span>
+          <span class="pc-tag">Docker</span>
+        </div>
+        <div class="pc-metrics">
+          <div><div class="pc-metric-val">300+</div><div class="pc-metric-label">Concurrent users</div></div>
+          <div><div class="pc-metric-val">&lt;180ms</div><div class="pc-metric-label">p95 latency</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-bg">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#818cf8">CAPABILITIES</div>
+    <h2 style="color:#fff">Technical stack</h2>
+    <div class="skills-grid">
+      <div class="sg">
+        <div class="sg-title">API DESIGN</div>
+        <div class="sg-items">
+          <span class="sg-chip">REST APIs</span>
+          <span class="sg-chip">GraphQL</span>
+          <span class="sg-chip">OpenAPI 3.0 / Swagger</span>
+          <span class="sg-chip">Webhooks</span>
+          <span class="sg-chip">Postman / Newman</span>
+          <span class="sg-chip">HMAC verification</span>
+          <span class="sg-chip">Idempotency</span>
+        </div>
+      </div>
+      <div class="sg">
+        <div class="sg-title">INTEGRATIONS</div>
+        <div class="sg-items">
+          <span class="sg-chip">n8n workflows</span>
+          <span class="sg-chip">Stripe (webhooks)</span>
+          <span class="sg-chip">OAuth 2.0</span>
+          <span class="sg-chip">JWT</span>
+          <span class="sg-chip">AWS API Gateway</span>
+          <span class="sg-chip">Firebase</span>
+          <span class="sg-chip">Supabase</span>
+          <span class="sg-chip">Airtable API</span>
+        </div>
+      </div>
+      <div class="sg">
+        <div class="sg-title">AI ORCHESTRATION</div>
+        <div class="sg-items">
+          <span class="sg-chip">OpenAI API (GPT-4o)</span>
+          <span class="sg-chip">Anthropic API</span>
+          <span class="sg-chip">LangChain</span>
+          <span class="sg-chip">Pinecone</span>
+          <span class="sg-chip">Multi-model routing</span>
+          <span class="sg-chip">Redis AI caching</span>
+          <span class="sg-chip">HuggingFace</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">TRACK RECORD</div>
+    <h2>Work history</h2>
+    <div class="exp-grid">
+      <div class="exp-left">
+        <div class="exp-period">Sept 2023 — Present</div>
+        <div class="exp-co">Independent</div>
+        <div class="exp-type">Remote · Worldwide</div>
+      </div>
+      <div>
+        <div class="exp-role">API & Integration Engineer — Freelance</div>
+        <ul class="exp-buls">
+          <li>Designed, built, and documented <strong>RESTful and GraphQL APIs</strong> — including AI-powered endpoints — for 8+ production client systems with full <strong>OpenAPI 3.0 specifications</strong>.</li>
+          <li>Built a <strong>multi-model LLM orchestration layer</strong> routing to OpenAI / Anthropic based on cost and latency SLA — reduced average AI API cost per request by <strong>28%</strong>.</li>
+          <li>Engineered <strong>webhook-driven AI automation pipelines</strong> with n8n and Node.js middleware — HMAC verification, deduplication, and dead-letter retry for exactly-once delivery.</li>
+          <li>Automated API contract testing with <strong>Postman/Newman in GitHub Actions CI</strong> — zero regressions across 60+ days per project.</li>
+          <li>Integrated <strong>Stripe, OAuth 2.0, AWS S3, Firebase</strong> across multiple production deployments; operated async-first across PKT/EST/CET — zero missed deadlines.</li>
+        </ul>
+        <hr class="exp-divider">
+        <div class="exp-role" style="font-size:18px">BSc Software Engineering</div>
+        <div class="exp-period" style="margin-bottom:12px">University of Management and Technology · Lahore · Sept 2022 — May 2026</div>
+        <ul class="exp-buls">
+          <li>Relevant coursework: Data Structures & Algorithms, Database Systems, Computer Networks, Software Engineering Principles.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-wrap" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="c-eyebrow">GET IN TOUCH</div>
+      <div class="c-heading">Ready to integrate <span>something great</span>?</div>
+      <p class="c-body">
+        Available for full-time remote roles and API/integration contracts.
+        I respond within 24 hours. PKT (UTC+5) — flexible for US & EU overlap.
+      </p>
+      <a href="mailto:choudharyfarukh020@gmail.com" class="btn-ind">Send email →</a>
+    </div>
+    <div class="c-rows">
+      <div class="c-row">
+        <div class="c-label">EMAIL</div>
+        <div class="c-val"><a href="mailto:choudharyfarukh020@gmail.com">choudharyfarukh020@gmail.com</a></div>
+      </div>
+      <div class="c-row">
+        <div class="c-label">LINKEDIN</div>
+        <div class="c-val">linkedin.com/in/choudhary-farukh-0564b6249</div>
+      </div>
+      <div class="c-row">
+        <div class="c-label">PORTFOLIO</div>
+        <div class="c-val"><a href="https://farukh-dev.vercel.app" target="_blank">farukh-dev.vercel.app ↗</a></div>
+      </div>
+      <div class="c-row">
+        <div class="c-label">LOCATION</div>
+        <div class="c-val">Lahore, Pakistan · PKT (UTC+5)</div>
+      </div>
+      <div class="c-row">
+        <div class="c-label">STATUS</div>
+        <div class="c-val" style="color:var(--indigo);font-weight:600">● Immediately available</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-text">© 2025 Choudhary Muhammad Farukh</div>
+  <div class="footer-text">Built with HTML · Deployed on Vercel</div>
+</footer>
+
+</body>
+</html>
